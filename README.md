@@ -15,12 +15,16 @@ Semantic priming, faster target recognition following a related versus unrelated
 
 | Folder | Contents |
 |---|---|
-| `data/` | Human priming data (`priming_data/`), item data, matched stimuli, subtitle counts and semantic diversity; `data_creation.Rmd`, `diversity.rmd`, `phonemizer.rmd` build them. `data/spp/` holds item files for the original Semantic Priming Project (external validation). |
+| `data/` | Subtitle counts and semantic diversity; `data_creation.Rmd`, `diversity.rmd`, `phonemizer.rmd` build them. `data/spp/` holds item files for the original Semantic Priming Project (external validation). |
 | `scripts/` | Analysis code (Python): `compute_priming.py` (surprisal and per-layer similarity), `analyze.py` (split, grid, confirmation, distributions), `prepare_spp.py` and `run_spp_validation.py` (external validation), `common.py`. `functions.r` holds the R helpers used by the pilot. |
 | `outputs/` | Model outputs and result tables and figures (`surprisal/`, `discovery_grid.csv`, `layer_profile.png`, `distributions.png`, ...). |
 | `manuscript/` | Draft paper (`manuscript.Rmd`, papaja) and references. |
 | `presentation/` | Psychonomic Society slides (`slides.qmd`, Quarto reveal.js). |
 | `archive/` | The original 540 class project and its outputs (`540_pilot/`), and Nidhal Selmi's November 2026 extension and review (`selmi_review/`, see its README). |
+
+## Shared data (`RESEARCH_DATA_DIR`)
+
+The human priming data (`priming_data/`), item data (`item_data/`) and matched stimuli (`matched_stimuli/`) are no longer in this repository. They live in a shared folder used by several of the ManyLanguages projects (currently on the external drive, `research-data/`), so one copy serves all of them. Copy `.Renviron.example` to `.Renviron` (gitignored), set `RESEARCH_DATA_DIR` to that folder, and restart R. R code uses `data_path()` from [paths.R](paths.R); the Python scripts use `shared_data()` in `scripts/common.py`, which reads the same `.Renviron`. Without the setting both fall back to `data/` in this repository. `data_creation.Rmd` writes `priming_data/` to the shared folder. The folder layout and file conventions are in the `README.md` at the top of the data folder.
 
 ## Running the analysis
 

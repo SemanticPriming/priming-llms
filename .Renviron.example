@@ -1,0 +1,4 @@
+# Copy this file to .Renviron (gitignored) in the project root, then restart R.
+# Folder with large untracked data (OpenSubtitles dumps, etc.). Layout and
+# conventions are described in the README.md at the top of that folder.
+RESEARCH_DATA_DIR="/Volumes/Large Backup Backup/research-data"
