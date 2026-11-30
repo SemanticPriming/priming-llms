@@ -15,7 +15,6 @@ knitr::opts_chunk$set(echo = TRUE)
 library(semanticprimeR)
 library(dplyr)
 library(rio)
-source("../paths.R")  # data_path(): shared data folder (RESEARCH_DATA_DIR)
 library(tidyr)
 ```
 
@@ -83,14 +82,14 @@ for (lang in languages){
 
   cat(lang, " ", nrow(temp), " ", sum(is.na(temp$en_cue)), " \n")
   
-  export(temp, data_path(paste0("priming_data/", lang, "_priming.csv")))
+  export(temp, paste0("priming_data/", lang, "_priming.csv"))
 }
 
 # fix extras in korean
-ko_fix <- import(data_path("priming_data/ko_priming.csv")) %>% 
+ko_fix <- import("priming_data/ko_priming.csv") %>% 
   filter(!is.na(avgRT_related))
 nrow(ko_fix)
-export(ko_fix, data_path("priming_data/ko_priming.csv"), row.names = F)
+export(ko_fix,"priming_data/ko_priming.csv", row.names = F)
 ```
 
 Notes:

@@ -27,3 +27,6 @@ data_path <- function(...) {
   d <- research_data_dir()
   if (is.null(d)) file.path(.paths_repo, "data", ...) else file.path(d, ...)
 }
+
+# Processed SPAML data (v1.0.2): spaml_output("item_data/en_item_data.csv").
+spaml_output <- function(...) data_path("spaml", "data_processing", "output_data", ...)

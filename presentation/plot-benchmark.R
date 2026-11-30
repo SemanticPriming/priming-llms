@@ -1,10 +1,9 @@
 # Run from the repository root: Rscript presentation/plot-benchmark.R
-source("paths.R")
 winner <- read.csv("outputs/discovery_grid.csv")
 winner <- winner[which.max(winner$r_dS), ]
 stopifnot(winner$model == "allenai/OLMo-1B-hf", winner$format == "after_word")
 
-human <- read.csv(data_path("priming_data/en_priming.csv"))
+human <- read.csv("data/priming_data/en_priming.csv")
 model <- read.csv("outputs/surprisal/allenai_OLMo-1B-hf__after_word.csv")
 split <- read.csv("outputs/split.csv")
 items <- merge(model, human, by.x = "target", by.y = "target_word_unique")

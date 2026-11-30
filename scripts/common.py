@@ -4,8 +4,6 @@ The split lives in outputs/split.csv and is created once (seeded, stratified on
 word-frequency tercile). compute_priming.py draws few-shot examples ONLY from the
 discovery half, so it needs the split before any model is run.
 """
-import os
-import re
 from pathlib import Path
 
 import numpy as np
@@ -16,27 +14,8 @@ SEED = 42
 SPLIT_FILE = ROOT / "outputs" / "split.csv"
 
 
-def shared_data(*parts):
-    """Path to priming_data/, item_data/, matched_stimuli/ ... in the shared data folder.
-
-    Reads RESEARCH_DATA_DIR from the environment, or from this project's
-    gitignored .Renviron (the same file R uses). Falls back to <repo>/data if
-    it isn't set.
-    """
-    d = os.environ.get("RESEARCH_DATA_DIR", "")
-    env = ROOT / ".Renviron"
-    if not d and env.exists():
-        m = re.search(r'^\s*RESEARCH_DATA_DIR\s*=\s*"?([^"\n]+)"?', env.read_text(), re.M)
-        d = m.group(1).strip() if m else ""
-    if not d:
-        return ROOT.joinpath("data", *parts)
-    if not Path(d).is_dir():
-        raise FileNotFoundError(f"RESEARCH_DATA_DIR is '{d}' but that folder does not exist. Is the external drive connected?")
-    return Path(d).joinpath(*parts)
-
-
 def load_human():
-    h = pd.read_csv(shared_data("priming_data", "en_priming.csv"))
+    h = pd.read_csv(ROOT / "data" / "priming_data" / "en_priming.csv")
     h = h.rename(columns={"target_word_unique": "target"})[["target", "avgZ_prime"]]
     freq = pd.read_csv(ROOT / "data" / "subs_count" / "en" / "subs_DF_phono.csv")
     freq = freq.rename(columns={"unigram": "target"})[["target", "unigram_freq"]]
