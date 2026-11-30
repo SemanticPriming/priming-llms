@@ -36,9 +36,9 @@ import torch
 from transformers import AutoConfig, AutoModel, AutoModelForCausalLM, AutoModelForMaskedLM, AutoTokenizer
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import ROOT, SEED, get_split  # noqa: E402
+from common import ROOT, SEED, get_split, shared_data  # noqa: E402
 
-ITEMS = ROOT / "data" / "priming_data" / "en_priming.csv"
+ITEMS = shared_data("priming_data", "en_priming.csv")
 # Masked models are scored with sentence-final punctuation after the target. Without it, a [MASK]
 # directly before [SEP] makes BERT put nearly all probability on punctuation, so every target gets a
 # huge, nearly constant surprisal (found by checking raw surprisals; see README).

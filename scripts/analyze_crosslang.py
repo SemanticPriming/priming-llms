@@ -1,13 +1,16 @@
 """Data language x prompt language (and model language) summaries. Run from the project root."""
 import re
+import sys
 from pathlib import Path
 import numpy as np, pandas as pd
 from scipy import stats
 
 R = Path(".")
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from common import shared_data  # noqa: E402
 sp = pd.read_csv(R / "outputs/split.csv")
-en = pd.read_csv(R / "data/priming_data/en_priming.csv")[["target_word_unique", "avgZ_prime"]].rename(columns={"target_word_unique": "target"})
-de = pd.read_csv(R / "data/priming_data/de_priming.csv")
+en = pd.read_csv(shared_data("priming_data", "en_priming.csv"))[["target_word_unique", "avgZ_prime"]].rename(columns={"target_word_unique": "target"})
+de = pd.read_csv(shared_data("priming_data", "de_priming.csv"))
 de["en_target"] = de.en_target.astype(str).str.strip()
 de = de.merge(sp[["target", "half"]], left_on="en_target", right_on="target", how="left", suffixes=("", "_en"))
 de = de[["target_word_unique", "avgZ_prime", "half"]].rename(columns={"target_word_unique": "target"})

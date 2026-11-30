@@ -14,10 +14,12 @@ from pathlib import Path
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from common import shared_data  # noqa: E402
 src = Path(sys.argv[1] if len(sys.argv) > 1 else
            ROOT.parents[2] / "2_projects/SPAML/pub_SPAML-PSA/06_Analysis/pre_registered/spp_ldt_prime.xlsx")
 d = pd.read_excel(src)
-ml = set(pd.read_csv(ROOT / "data/priming_data/en_priming.csv")["target_word_unique"])
+ml = set(pd.read_csv(shared_data("priming_data", "en_priming.csv"))["target_word_unique"])
 out = ROOT / "data" / "spp"
 out.mkdir(parents=True, exist_ok=True)
 for kind, rel, unrel in [("first", "prime_1st_assoc", "prime_1st_unrelated"),

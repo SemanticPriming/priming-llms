@@ -29,7 +29,7 @@ from sklearn.linear_model import RidgeCV
 from sklearn.model_selection import KFold
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import ROOT, SEED, get_split, load_human  # noqa: E402
+from common import ROOT, SEED, get_split, load_human, shared_data  # noqa: E402
 
 SELECTION_RULE = "max discovery Spearman r(dS, avgZ_prime)"  # fixed before confirmation is read
 OUT = ROOT / "outputs"
@@ -159,7 +159,7 @@ def main():
     wide.to_csv(OUT / "confirmation_by_format.csv")
 
     # ---------------------------------------------------------------- F. distributions + noise ceiling
-    raw_ml = pd.read_csv(ROOT / "data" / "priming_data" / "en_priming.csv")
+    raw_ml = pd.read_csv(shared_data("priming_data", "en_priming.csv"))
     se2 = raw_ml["seZ_RT_related"] ** 2 + raw_ml["seZ_RT_unrelated"] ** 2
     rel_h = 1 - se2.mean() / raw_ml["avgZ_prime"].var()
     print("\n=== F. Do the priming distributions match? (winner config, all 1,000 items) ===")
